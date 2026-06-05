@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------------------
+# Build artifacts & source material
+# ---------------------------------------------------------------------------
+# _build/ holds the raw inputs and intermediate pipeline state used to generate
+# the cards (~1 GB): source transcripts, per-card JSON, merge manifests, and the
+# workflow scripts. None of it is needed to use the skill — only SKILL.md,
+# references/, and final_cards/ are. Keep it out of the repo.
+_build/
+
+# Generic build / temp output
+dist/
+build/
+out/
+tmp/
+*.tmp
+*.log
+
+# ---------------------------------------------------------------------------
+# Dependencies (in case tooling is added later)
+# ---------------------------------------------------------------------------
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.cache/
+
+# ---------------------------------------------------------------------------
+# Editor / OS noise
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# Secrets / local config — never commit
+# ---------------------------------------------------------------------------
+.env
+.env.*
+*.local
