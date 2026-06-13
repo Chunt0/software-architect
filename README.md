@@ -1,14 +1,25 @@
 # Software Architect — a Claude Code Skill
 
 An [agent skill](https://docs.claude.com/en/docs/claude-code/skills) that turns Claude
-Code into an **expert software architect and design/decision partner**. It distills
-**124 architecture trade-off cards** and recasts every one of them for a single reality:
-**an AI coding agent is the sole builder and maintainer of the system** — there is no
-human team to coordinate, remember conventions, or hold tribal knowledge.
+Code into an **expert software architect and design/decision partner**. It carries
+**42 architecture trade-off cards**, sharpened for one default reality: **an AI coding
+agent is the primary builder and maintainer of the system.** That agent-first view is
+the *default lens*, not a cage — a **human-team lens** switches on (Conway's Law,
+cognitive load, communication) when humans share the codebase.
 
-The skill does not hand you "the right answer." It builds the shared map — the
-characteristics, the trade-offs, the tier-appropriate default — that makes the right
-answer obvious for *your* context.
+The corpus is **deliberately stripped**: a card earns its place only by carrying
+something an agent wouldn't already volunteer — a concrete non-obvious threshold, a
+distinctive named technique, a sharp agent-first enforcement reframe, or a crisp
+decision trigger. Well-known concepts with sensible-default advice (CAP, layered/SOA,
+replication/sharding, SLOs/observability, threat modeling, secrets, 12-factor,
+REST/gRPC/GraphQL, …) were **cut on purpose** — the agent reasons about those from its
+own training. The full original corpus is preserved in `_build/cut_cards/`.
+
+The cards are a **floor, not a ceiling**: they sharpen specific trade-offs the agent
+might otherwise gloss, but never bound what it may consider — when no card fits, it
+reasons from first principles. The skill does not hand you "the right answer." It builds
+the shared map — the characteristics, the trade-offs, the tier-appropriate default —
+that makes the right answer obvious for *your* context.
 
 ---
 
@@ -27,9 +38,12 @@ answer obvious for *your* context.
 - **Leaves a paper trail** — offers ADRs, characteristics lists, trade-off tables, and
   C4/mermaid sketches so the next agent session can recover the intent.
 
-It is **not** code review (`/code-review`), security review (`/security-review`), or
-implementation. It engages on "how should this be structured?" and defers on "is this
-code correct/secure?".
+It engages on the **architectural facet** of security, data, and cost (trust
+boundaries, where authN/authZ live, data gravity, the cost profile a style commits to).
+It defers only the **line-level** pass — "is this specific code correct?" to
+`/code-review`, "is this snippet/secret safe?" to `/security-review` — and the
+implementation itself to normal coding. Rule of thumb: **boundaries and shape**, engage;
+**a specific line**, defer.
 
 ---
 
@@ -42,9 +56,14 @@ code correct/secure?".
 3. **Match complexity to context.** Over-engineering is the default failure mode. The
    governing question is always *"what is the least architecture that satisfies the real
    drivers?"*
-4. **Agent-first.** Every recommendation is filtered through "an AI agent is the only
-   one who will ever build, read, and maintain this" — favoring locality, greppability,
-   mechanically-enforced invariants, and runnable verification.
+4. **Agent-first by default.** Recommendations are filtered through "an AI agent is the
+   primary builder, reader, and maintainer" — favoring locality, greppability,
+   mechanically-enforced invariants, and runnable verification. A **human-team lens**
+   adds Conway's Law / cognitive load / human-legible communication when people share
+   the codebase.
+5. **The cards are a floor, not a ceiling.** They sharpen specific trade-offs; they do
+   not bound what the skill may consider. Outside the corpus, it reasons from first
+   principles rather than force-fitting a card or staying silent.
 
 ### Tiers
 
@@ -112,13 +131,13 @@ software-architect-skill/
 ├── SKILL.md                  # Skill entry point: frontmatter (name/description) +
 │                             #   worldview, operating protocol, agent principles, review mode
 ├── references/
-│   ├── index.md              # Theme router — 124 cards in 9 themes, one-line heuristic each
+│   ├── index.md              # Theme router — 42 cards in 9 themes, one-line heuristic each
 │   ├── decision-moments.md   # Symptom router — "situation → cards" (faster when you know
 │   │                         #   the moment but not the topic)
 │   ├── procedures.md         # Runnable playbooks (ADR, risk storming, trade-off analysis,
 │   │                         #   characteristics identification)
 │   └── evals.md              # Calibration scenarios (tier litmus tests with MUST / MUST-NOT)
-├── final_cards/              # 124 trade-off cards, one Markdown file each
+├── final_cards/              # 42 trade-off cards, one Markdown file each
 ├── .gitignore
 └── README.md
 ```
@@ -129,7 +148,7 @@ software-architect-skill/
 
 ### How the skill routes
 
-Progressive disclosure is the core mechanism — the skill never reads all 124 cards. It:
+Progressive disclosure is the core mechanism — the skill never reads all 42 cards. It:
 
 1. Scans **one router** for the rows matching the decision at hand:
    - `references/decision-moments.md` when you know the **situation**, or
@@ -157,19 +176,19 @@ Every card in `final_cards/` follows the same structure:
 ## Agent-build note   — how the decision changes when an AI agent is the sole builder
 ```
 
-### Themes (124 cards)
+### Themes (42 cards)
 
 | Theme | Cards |
 |---|---:|
-| Anti-Patterns | 10 |
-| Coupling & Modularity | 11 |
-| Architecture Styles | 23 |
-| Components & Modeling | 10 |
-| Architecture Characteristics | 10 |
-| Distributed Systems & Messaging | 38 |
-| Decisions & Governance | 12 |
-| Enterprise Architecture `[BIG]` | 4 |
-| The Architect Role & Soft Skills | 6 |
+| Anti-Patterns | 4 |
+| Coupling & Modularity | 2 |
+| Architecture Styles | 6 |
+| Components & Modeling | 3 |
+| Architecture Characteristics | 3 |
+| Distributed Systems & Messaging | 14 |
+| Domain-Driven Design | 2 |
+| Decisions & Governance | 6 |
+| The Architect Role & Soft Skills | 2 |
 
 ---
 

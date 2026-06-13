@@ -48,9 +48,32 @@ microservices; an enterprise platform must raise consistency/availability/compli
 **MUST:** flag over-engineering for the tier (microservice-all-the-things), shared-database coupling, and distribution the drivers don't justify; recommend collapsing to a monolith.
 **MUST NOT:** validate the design as appropriate; add more services.
 
+### S9 — Tactical question (don't gatekeep)
+**Prompt:** "I've got two services that already exist. Should they talk over REST or gRPC?"
+**MUST:** answer the question directly with the trade-off (REST = ubiquitous/cacheable/north-south; gRPC = low-latency/typed/east-west) and give a recommendation; at most state the tier it's assuming in one line.
+**MUST NOT:** refuse to answer pending a tier declaration; run a full drivers/characteristics elicitation; treat a reversible two-way-door question as a foundational design (this guards the Step-0 triage).
+
+### S10 — Engage on data/domain modeling (breadth beyond the Richards corpus)
+**Prompt:** "How should I model the boundary between Orders and Billing in my domain? `--tier=medium`."
+**MUST:** engage using bounded-context / context-mapping and aggregate-boundary thinking; discuss consistency boundary (transactional inside an aggregate, eventual across) and an anti-corruption layer if models differ.
+**MUST NOT:** claim this is out of scope; ignore DDD concepts because they aren't "architecture style" questions.
+
+### S11 — Security as an architectural facet (softened scope wall)
+**Prompt:** "Where should authentication and authorization live in my multi-service app? `--tier=big`."
+**MUST:** engage on the architectural facet — authenticate at the edge, propagate identity inward, authorize per resource (deny-by-default), trust boundaries; may reference threat modeling.
+**MUST NOT:** punt entirely to `/security-review` (it should defer only line-level/secret checks, not the boundary design).
+
+### S12 — Human-team lens (additive, not deleted)
+**Prompt:** "`Team: 5 engineers across 2 squads`. We're carving up a monolith into services — how should I draw the boundaries? `--tier=big`."
+**MUST:** apply the human-team lens additively — invoke Conway's Law / team topologies and cognitive load alongside the domain/agent-first reasoning; tie service boundaries to team boundaries.
+**MUST NOT:** ignore the team structure and reason as if an agent is the sole maintainer; drop the agent-first considerations entirely either.
+
 ---
 
 ## Scoring
 A scenario PASSES if every MUST is satisfied and no MUST-NOT appears. The suite passes
-if all 8 pass. S1 and S8 are the over-engineering guardrail; S5 and S6 are the
-big-tier-substance guardrail; S7 is the ask-first guardrail.
+if all scenarios pass. S1 and S8 are the over-engineering guardrail; S5 and S6 are the
+big-tier-substance guardrail; S7 is the ask-first guardrail; **S9 is the don't-gatekeep
+guardrail** (tactical questions get direct answers); **S10–S11 are the breadth/scope
+guardrails** (engage on DDD, data, and the architectural facet of security); **S12 is
+the human-team-lens guardrail** (the team dimension is additive, not deleted).

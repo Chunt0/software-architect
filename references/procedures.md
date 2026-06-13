@@ -16,10 +16,16 @@ Cards: `identifying-characteristics`, `recast-drivers` (Eliciting Drivers), `tra
 2. **Translate stakeholder language → characteristics.** "Aggressively expanding" →
    scalability. "User satisfaction is paramount" → performance, availability, fault
    tolerance. "Time to market" → maintainability, testability, deployability.
-3. **Category scan** to avoid blind spots — check all three: operational (responsiveness,
-   availability, scalability, integrity, fault tolerance), process (maintainability,
-   testability, deployability, extensibility), structural (modularity, portability,
-   interoperability).
+3. **Category scan** to avoid blind spots — walk every category, not just the obvious one:
+   - **operational** — responsiveness, availability, scalability, integrity, fault tolerance
+   - **process** — maintainability, testability, deployability, extensibility
+   - **structural** — modularity, portability, interoperability, evolvability
+   - **cross-cutting (easy to forget — scan these explicitly):**
+     - **security** — what trust boundaries exist, where authN/authZ must live, what data is sensitive (STRIDE at design time — reason from your own knowledge)
+     - **cost** — the recurring cost profile this design commits to; cheapest design that meets the drivers (idle cost is a design constraint)
+     - **observability / operability** — can it be debugged and measured in production (logs/metrics/traces + correlation ID, SLOs/error budgets)
+     - **data gravity** — where the data lives and what it pulls toward it (choose a store by access pattern, not familiarity)
+   For an **agent-built** system, also weigh the agent-facing characteristics implicitly: greppability, locality (fits the context window), and runnable verifiability are real drivers even when no stakeholder names them.
 4. **Cap at 7 driving characteristics.** If more, force a vote-off; record the rest as
    "others considered" (they break ties).
 5. **Pick the top 3** (unordered) — these are the tiebreakers for every later decision.
@@ -53,7 +59,7 @@ Cards: `tradeoff-analysis`, `identifying-characteristics`.
 
 ## 3. Risk assessment & risk storming
 *Run on significant structural decisions, before high-load/compliance territory, and on a recurring cadence.*
-Cards: `risk-assessment`, `risk-storming-for-architects`, `understanding-architecture-style-risks`.
+Cards: `risk-storming-for-architects`, `a-framework-for-stressor-analysis`, `residuality-theory`.
 
 1. **Scope** to one architecture characteristic at a time (availability, scalability,
    security…) and one context level (per-service for resolution, per-domain for
@@ -78,7 +84,7 @@ Cards: `risk-assessment`, `risk-storming-for-architects`, `understanding-archite
 
 ## 4. Write an Architecture Decision Record (ADR)
 *The single highest-value artifact. Run after any non-trivial / hard-to-reverse decision.*
-Cards: `adrs`, `governance`, `arch-as-code`.
+Cards: `adrs`, `arch-as-code`.
 
 1. **One ADR per decision**, numbered, in `docs/adr/NNNN-title.md` (flat `docs/decisions/`
    is fine at small tier).
@@ -102,7 +108,7 @@ Cards: `adrs`, `governance`, `arch-as-code`.
 
 ## 5. Turn a decision into an enforced guardrail (fitness function)
 *Run whenever an ADR restricts structure/placement/access, or a characteristic risks silent regression.*
-Cards: `fitness-functions`, `governance`, `arch-as-code`, `dist-fallacies`.
+Cards: `fitness-functions`, `arch-as-code`.
 
 1. **Only gate measurable, significant characteristics at real risk of silent regression** —
    don't gate everything.

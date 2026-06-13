@@ -2,154 +2,74 @@
 
 Each entry: **card** — one-line heuristic. Load the card file only when its row matches the decision in front of you. `[BIG]` = enterprise-tier only; skip at small/medium.
 
+> **This is a stripped corpus (42 cards).** Cards earn their place by carrying something an AI agent wouldn't already volunteer — a concrete non-obvious threshold, a distinctive named technique, a sharp agent-first enforcement reframe, or a crisp decision trigger. Well-known concepts with sensible-default advice (CAP, layered/SOA, replication/sharding, SLOs, STRIDE, 12-factor, REST vs gRPC, …) were deliberately cut — reason about those from your own knowledge. Cut cards are preserved in `_build/cut_cards/` if you need to restore one. **Cards are a floor, not a ceiling.**
 
-## Anti-Patterns  (10)
 
-- **[Accidental Complexity Anti-Pattern](final_cards/accidental-complexity-antipattern.md)** — If you cannot explain the design in one clear sentence, it is too complex for its actual problem.
-- **[Architecture by Implication Anti-Pattern](final_cards/architecture-by-implication-antipattern.md)** — Before writing the first service boundary, explicitly record every load-bearing structural decision — implied architecture forms by accident and fails under load even when functionality works.
-- **[Cart Before the Horse Anti-Pattern](final_cards/cart-before-the-horse-antipattern.md)** — Never name an architecture style before documenting the business drivers that justify it.
+## Anti-Patterns  (4)
+
 - **[Elephant Migration Anti-Pattern](final_cards/elephant-migration-antipattern.md)** — Never extract services without a dependency radar; migrate components (packages/namespaces), not classes, and sequence by coupling density.
 - **[Frozen Caveman Anti-Pattern](final_cards/frozen-caveman-antipattern.md)** — Before rejecting an approach, ask: is this risk still real given current infrastructure and scale, or am I pattern-matching to a past incident?
-- **[Infinity Architecture Anti-Pattern](final_cards/infinity-architecture-antipattern.md)** — Anchor every architecture to a named domain and its required characteristics — there is no generic solution, only context-free over-generalization that collapses under infinite regression.
 - **[Microservice All the Things Pitfall](final_cards/microservice-all-the-things-pitfall.md)** — Ask per-domain whether it actually needs microservices superpowers; if not, keep it a coarse-grained domain service and defer decomposition until load or deployment data demands it.
-- **[Stovepipe Architecture Anti-Pattern](final_cards/stovepipe-architecture-antipattern.md)** — After every structural change, re-evaluate data needs, service granularity, and orchestration paths — skipping this loop is the exact mechanism that creates stovepipes.
 - **[Swarm of Gnats Event Anti-Pattern](final_cards/swarm-of-gnats-event-antipattern.md)** — Focus on the outcome of the service's processing — emit one derived event per distinct outcome, not one per internal state mutation.
-- **[The Out-of-Context Scorecard Anti-Pattern](final_cards/the-out-of-context-scorecard-antipattern.md)** — Always filter your scorecard through your system's actual active constraints before reading the score — criteria that don't apply to your context should carry zero weight.
 
-## Coupling & Modularity  (11)
+## Coupling & Modularity  (2)
 
-- **[Architectural Abstraction](final_cards/architectural-abstraction.md)** — Match the protocol to the abstraction level you actually need: REST suffices at Small; add adapters only at unstable boundaries at Medium; use a message bus at Big integration seams with discipline.
-- **[Architectural Modularity](final_cards/architectural-modularity.md)** — Embrace modularity, but beware of granularity — split along real independence boundaries, then enforce them mechanically so coupling cannot silently undo the benefits.
-- **[Component Coupling](final_cards/component-coupling.md)** — Measure coupling level (pathological → external → control → data) at every dependency; enforce boundaries via types and fitness gates, not conventions.
 - **[Domain vs Technical Partitioning](final_cards/domain-vs-technical-partitioning.md)** — Let the dominant change driver govern the partitioning axis: domain changes → domain partitioning; technical-layer replacement → technical partitioning.
-- **[Integration Hubs / ESB](final_cards/esb.md)** — Route cross-system integration through a hub only at genuine protocol/contract boundaries; never speculatively — and encode that boundary as an enforced seam, not a convention.
 - **[Managing Code Reuse in Microservices](final_cards/managing-code-reuse-in-microservices.md)** — Replicate static code, use shared libraries for low-volatility utilities, and use shared services only for high-churn or polyglot logic — each tier up raises the cost of getting this wrong.
-- **[Managing Shared Data & Data Services](final_cards/shared-data.md)** — Treat data services as private to their bounded context; trace schema-change blast radius with logical partitioning and enforce the ownership boundary in CI, not docs.
-- **[Refactoring: Migration, Adaptation & Justification](final_cards/refactoring.md)** — Choose pattern by afferent coupling (high fan-in → adapt in place; low fan-in or replatforming → migrate); never propose without a business case in cost, time-to-market, or user satisfaction.
-- **[Stamp Coupling](final_cards/stamp-coupling.md)** — Pass only what the receiver needs across any hard boundary — shared fat contracts force cascade redeploys and waste bandwidth proportional to unused fields.
-- **[The Law of Demeter (Principle of Least Knowledge)](final_cards/the-law-of-demeter.md)** — Before a component calls a downstream service, ask: "Is this component responsible for knowing this action must happen, or is that another component's domain?" If the latter, move the call to the owning neighbor.
-- **[The Tradeoffs of Loose Coupling](final_cards/the-tradeoffs-of-loose-coupling.md)** — Match decoupling depth to your tolerance for inconsistency — full async choreography costs workflow control, error handling, and data consistency in equal measure.
 
-## Architecture Styles  (23)
+## Architecture Styles  (6)
 
-- **[Agility and Monolithic Architectures](final_cards/agility-and-monolithic-architectures.md)** — Start monolithic when time/budget is tight; migrate to distributed when regression cycles and deploy risk become the bottleneck on change velocity.
-- **[Architecture Styles vs Patterns (Classification)](final_cards/styles-vs-patterns.md)** — Make the monolithic/distributed cut first, then choose the style, then apply patterns within it — conflating any of these three layers produces architectures over-engineered for the wrong reasons.
-- **[Deferred Data Migration](final_cards/deferred-data-migration.md)** — Migrate service functionality first; hold schema migration until the service granularity has survived at least one production business cycle.
 - **[Domain-to-Architecture Isomorphism](final_cards/isomorphism.md)** — Before finalizing an architecture style, draw the coupling topology of your domain and verify it matches the known shape of the candidate architecture — characteristics alone will mislead you.
 - **[Event-Driven Architecture](final_cards/eda-style.md)** — If stakeholders say "when X happens, Y and Z should react," use EDA; if they say "user submits and needs an immediate confirmed result," use request-based — never apply EDA to synchronous flows just to appear modern.
-- **[Is SOA Dead?](final_cards/is-soa-dead.md)** — Use SOA only when heterogeneous platform interoperability through a shared abstraction layer is the core problem; never at small scale, and only at big scale when the domain shape genuinely matches.
-- **[Layered Architecture](final_cards/layered-architecture.md)** — Choose layered only when changes are dominated by a single technical layer; switch styles the moment domain changes span all layers.
-- **[Microkernel Architecture](final_cards/microkernel-architecture.md)** — Push all variable/domain logic into self-contained plugins; if most changes still land in the core, pick a different style.
 - **[Microservices Architecture](final_cards/microservices-architecture.md)** — Small: never. Medium: only if fault isolation or independent deployability is proven necessary. Big: yes, with strict bounded context enforcement and domain-aligned teams.
-- **[Microservices vs Event-Driven Architecture](final_cards/microservices-vs-event-driven-architecture.md)** — EDA constrains nothing; microservices enforces fine granularity, per-service data ownership, and bounded contexts — choose based on whether those constraints solve a real problem.
 - **[Microservices vs. Service-Based Architecture](final_cards/microservices-vs-service-based-architecture.md)** — Default to service-based (4–12 coarse-grained domain services, shared DB) unless per-function elasticity with sub-second MTTS is a proven, funded requirement — then microservices is justified.
-- **[Microservices: Reducing Staging Iterations](final_cards/microservices-reducing-staging-iterations.md)** — Ask "is this a hard dependency?" — if not, run it as a parallel work stream, not a sequential iteration.
 - **[Modular Monolith Architecture](final_cards/modular-monolith-architecture.md)** — Partition by domain from day one; enforce module boundaries with a lint/CI gate so the agent cannot couple modules silently across sessions.
-- **[Modularity and Architectural Styles](final_cards/modularity-and-architectural-styles.md)** — Match modularity level to system volatility and scale — choose the architectural style that earns its complexity floor.
-- **[Reactive Architecture: Introduction](final_cards/reactive-architecture-intro.md)** — Small: skip it. Medium: async at bottleneck boundaries only. Big: full reactive pattern stack (monitoring → supervisor → workflow → back-pressure → threshold → thread-delegate) wherever responsiveness, elasticity, and resilience must hold simultaneously.
 - **[Service-Based Architecture](final_cards/service-based-architecture.md)** — 3–12 coarse-grained domain services sharing one database: cheaper than microservices, more agile than a monolith, and the right first step before any full microservices migration.
-- **[Service-Based Architecture vs. SOA](final_cards/service-based-vs-soa.md)** — Use service-based architecture for a single application with 3–12 coarse-grained domain services; reserve SOA only for genuine cross-enterprise system integration.
-- **[Service-Oriented Architecture](final_cards/service-oriented-architecture.md)** — Use SOA only when protocol-agnostic interoperability across legacy heterogeneous enterprise systems is the core requirement; avoid at every other tier.
-- **[Space-Based Architecture](final_cards/space-based-architecture.md)** — Small: never. Medium: only if elasticity is the core requirement. Big: yes, when peak concurrency exhausts database connections or nanosecond data access is a hard requirement.
-- **[Understanding Architecture Style Risks](final_cards/understanding-architecture-style-risks.md)** — Read low star ratings as risk flags, not dead ends — identify the root cause of the rating and explicitly plan a proportionate mitigation before committing to the style.
-- **[Understanding Hybrid Architectures](final_cards/understanding-hybrid-architectures.md)** — Analyze each architecture characteristic independently against both styles — never average or add star ratings when forming a hybrid.
-- **[What is a Service?](final_cards/what-is-a-service.md)** — Match the service name and shape to its architectural style — microservice, domain service, event processor, or processing unit — never let "service" go unqualified.
-- **[When Should You Replace Your Architecture?](final_cards/when-should-you-replace-your-architecture.md)** — Score required business characteristics against your current architecture style's star ratings; a 1–2 vs 4–5 gap on any core driver is an architectural replacement trigger.
 
-## Components & Modeling  (10)
+## Components & Modeling  (3)
 
-- **[Analyzing Architecture Structurally](final_cards/analyzing-architecture.md)** — Track seven component metrics (classes, LOC, average complexity, WMC, cross-component DIT, CA, CE) each iteration and act on rising trends, not point-in-time values.
-- **[Architecture Diagram Guidelines](final_cards/diagrams.md)** — Every connection needs a directional arrow, a label, and a line style (solid = sync, dotted = async); no bidirectional arrows; always include a key.
-- **[Components and Root Namespaces](final_cards/components-and-root-namespaces.md)** — No code shall exist in a root namespace — any namespace extended by a child must be kept empty, or orphaned classes become invisible to architectural analysis.
 - **[Identifying Components (Actor-Action & Workflow; avoid Entity Trap)](final_cards/identifying-components.md)** — Name components after actions, not nouns — if the name is circular ("manages tickets"), you are in the Entity Trap; redesign around workflows and actors instead.
 - **[Identifying Microservices](final_cards/identifying-microservices.md)** — If 80% of requests to a set of services require orchestration together, merge them — otherwise the split is costing you every "-ility".
-- **[Logical vs Physical Components](final_cards/logical-physical.md)** — Start every design with the logical view (what the system does); never let physical artifacts (DBs, protocols) enter it — then map logical components to deployment topology separately.
-- **[Managing Broad Bounded Contexts](final_cards/managing-broad-bounded-contexts.md)** — Tag every service entry point with its bounded context in code, then query that tag to scope every schema change — never rely on docs or memory to know your blast radius.
-- **[Modeling Distributed Workflows with the Business Automation Model](final_cards/modeling-distributed-workflows.md)** — Draw a grid of services vs. workflow steps; any blank cell is a missing service, any crowded cell is hidden coupling.
-- **[Service Design Patterns](final_cards/service-design-patterns.md)** — Route all inbound requests through a single API access facade; business modules stay protocol-agnostic and independently testable.
 - **[Service Taxonomy & Domains](final_cards/service-taxonomy.md)** — Annotate every service entry point with its taxonomy type and domain; enforce completeness as a CI gate so grep is always the authoritative service inventory.
 
-## Architecture Characteristics  (10)
+## Architecture Characteristics  (3)
 
-- **[Architectural Quantum Trade-offs](final_cards/architectural-quantum-tradeoffs.md)** — Split quanta only when operational characteristics genuinely diverge — every split costs you something (UX, consistency, or complexity), and that cost must beat the benefit.
-- **[Composite Architecture Characteristics](final_cards/composite-architecture-characteristics.md)** — If you cannot write a passing/failing metric for a characteristic directly, it is composite — expand it before proceeding.
-- **[Defining Deployability](final_cards/defining-deployability.md)** — Measure deployability as ceremony + frequency + risk; architecture style is the primary lever on all three — decompose until deployment blast radius matches the scope of a single change.
-- **[Defining Performance and Responsiveness](final_cards/defining-performance-and-responsiveness.md)** — Separate "how fast does it process?" from "how fast does the client unblock?" before choosing a remedy — async fixes responsiveness without touching performance.
-- **[Defining Testability](final_cards/defining-testability.md)** — Alert if bugs rise more than 20% over two months; structural isolation is the only way to guarantee completeness of testing at scale.
 - **[Fitness Functions](final_cards/fitness-functions.md)** — Write automated architectural tests only for measurable, significant characteristics at real risk of silent regression — triggered for structural/process gates, continuous for operational metrics that require real production data.
-- **[Frequently Overlooked Architectural Characteristics](final_cards/frequently-overlooked-architectural-characteristics.md)** — Before committing to any architecture style, explicitly evaluate feasibility, observability, agility, and modularity — the four characteristics most often skipped while chasing scalability and performance.
 - **[Identifying & Prioritizing Architecture Characteristics](final_cards/identifying-characteristics.md)** — Derive at most seven driving characteristics from domain knowledge, explicit requirements, and translated business-stakeholder language — then enforce the top three as CI fitness gates.
 - **[Residuality Theory](final_cards/residuality-theory.md)** — Treat every structural change (residue) as a named building block and record the stressor that forced it, so accumulated resilience survives into future sessions.
-- **[Scalability & Elasticity](final_cards/scalability.md)** — Scalability is consistent response time as load grows — measure it as a correlation slope, not a single latency number; the first lever to pull is always caching before adding instances.
 
-## Distributed Systems & Messaging  (38)
+## Distributed Systems & Messaging  (14)
 
-- **[BASE & Eventual Consistency](final_cards/base-eventual.md)** — Use event-based synchronization with durable subscribers across all service boundaries; never request-based fan-out, never background-sync batch jobs.
 - **[Caching Topologies & Selection](final_cards/caching.md)** — Choose replicated for small, low-update reference data needing microsecond reads; choose distributed whenever data is transactional, update rate is high, or cache exceeds ~100 MB per instance.
-- **[CAP Theorem Illustrated](final_cards/cap-theorem-illustrated.md)** — Partition tolerance is a given in distributed systems — your only real choice is CP (errors over staleness) or AP (staleness over errors); encode that decision next to the data-access code and enforce it with a CI gate.
-- **[Challenges of Distributed Architectures](final_cards/challenges-of-distributed-architectures.md)** — Choosing to distribute triggers nine distinct trade-off decisions; default to a monolith until each one can be answered deliberately.
-- **[Channel Monitoring Pattern](final_cards/channel-monitoring-pattern.md)** — Monitor queue depth and consumer count programmatically before building any consumer-scaling logic; the count API is broker-specific and silently broken without correct prefetch/ack configuration.
-- **[Circuit Breaker Pattern](final_cards/circuit-breaker-pattern.md)** — Small: skip it. Medium: library breaker at real service boundaries. Big: mandatory on every synchronous inter-service call, RUM-based with standard-deviation trip criteria and CI enforcement.
 - **[Compensating Updates](final_cards/compensating-updates.md)** — Never rely on compensating updates as a safety net — gate downstream consumers on explicit terminal state and treat compensation failures as critical alerts requiring manual resolution.
-- **[CQRS and Microservices](final_cards/cqrs-and-microservices.md)** — Split into query/update services only when read/write volume asymmetry is measurable; sync via distributed cache, never raw DB replication.
 - **[Distributed Transactions Using Sagas](final_cards/distributed-transactions-using-sagas.md)** — Model cross-service transactional units as explicit state machines with async fire-and-forget messages; never hold cross-boundary locks, and only tag operations as sagas when they genuinely span multiple deployed services.
-- **[Dynamic Quantum Entanglement](final_cards/dynamic-quantum-entanglement.md)** — If the caller waits for the callee's result before responding upstream, the two quanta are entangled — only true fire-and-forget async detangles them; request-reply messaging does not.
-- **[Embedded Messaging](final_cards/embedded-messaging.md)** — Embed a broker inside the deployment unit for intra-service parallelism or brokerless peer communication; expose over TCP only when a second service genuinely needs it.
 - **[Event-Driven Architecture: Anemic Events](final_cards/event-driven-architecture-anemic-events.md)** — Ask three questions before shipping any event schema: can a consumer determine what changed, whether to respond, and what the prior state was? If any answer is "no," enrich the payload with deltas.
 - **[Events vs Messages](final_cards/events-vs-messages.md)** — Default to events (pub/sub) for broadcast state changes; switch to messages (point-to-point commands) only when processing order or direct request-reply is a hard requirement.
-- **[Extensibility Using PubSub Messaging](final_cards/extensibility-using-pubsub-messaging.md)** — Publish to a topic so new consumers subscribe without touching the producer; pay attention to security, durable-subscriber capacity, and the loss of queue-depth auto-scaling.
-- **[Integration Styles](final_cards/integration-styles.md)** — Default to RPI across service boundaries; use messaging for async/broadcast/guaranteed delivery; treat shared database as a code smell between distinct service owners.
 - **[Kafka vs. Standard Messaging](final_cards/kafka-vs-standard-messaging.md)** — Default to standard messaging for transactional payloads; reach for Kafka only when you have an unbounded operational data stream exceeding ~10k msg/s or requiring log replay.
 - **[Microservices Aggregation Pattern](final_cards/microservices-aggregation-pattern.md)** — If query fanout exceeds ~10 services, replace runtime orchestration with an async-fed aggregator microservice that answers in a single local query.
-- **[Microservices and gRPC](final_cards/microservices-and-grpc.md)** — Use gRPC only where latency is measurably broken; the 10x gain costs coupling, stubs, and gRPC-LB infrastructure — data services are the sweet spot at every tier.
-- **[Microservices and Reporting](final_cards/microservices-and-reporting.md)** — Use the event-based push / data pump pattern for cross-service reporting; never let reporting queries reach directly into another service's database.
-- **[Microservices Annotations and Attributes](final_cards/microservices-annotations-and-attributes.md)** — Tag every service entry point with type, domain, and saga membership annotations from day one; enforce completeness via Bash fitness-function gates, not conventions.
-- **[Microservices Communication Protocols](final_cards/microservices-communication-protocols.md)** — Use REST via API gateway for north-south; default to request-reply messaging for east-west partial-data calls; escalate to gRPC-LB only when latency is a hard constraint and services are already tightly coupled.
-- **[Microservices Contract Versioning](final_cards/microservices-contract-versioning.md)** — Version the contract (via vendor MIME type in the Accept header), not the endpoint, when schema changes don't alter service functionality — and enforce a single org-wide deprecation policy before version count scales beyond reason.
-- **[Microservices Gateway Pattern](final_cards/microservices-gateway-pattern.md)** — Deploy a gateway microservice per operation (Big) or per foreign system (Medium) to isolate all protocol/contract translation at one grep-visible seam; skip the deployment overhead entirely at Small scale.
-- **[Microservices Orchestration Pattern](final_cards/microservices-orchestration-pattern.md)** — Deploy one dedicated orchestrator microservice per distinct business aggregation request; never put fanout logic or composite contracts in the API gateway.
-- **[Microservices: Distributed Logging](final_cards/microservices-distributed-logging.md)** — Propagate a consistent context ID through every inter-service contract; tool selection is secondary to the four mandatory steps.
 - **[Multi-Broker Pattern](final_cards/multi-broker.md)** — Size broker count by ceil(peak_msg_per_sec / 11000); never add brokers speculatively — measure first, and pair with Thread Delegate Pattern if ordering matters.
 - **[Orchestration vs Choreography](final_cards/orchestration-vs-choreography.md)** — Use choreography for simple bilateral data sharing; use a dedicated orchestrator only when you must aggregate responses from two or more services into a single model.
 - **[Preventing Data Loss When Using Messaging](final_cards/preventing-data-loss-when-using-messaging.md)** — Use persisted queues + synchronous send + client acknowledge mode + Last Participant Support (LPS) to eliminate all three async messaging data-loss windows.
 - **[Producer Control Flow Pattern](final_cards/producer-control-flow-pattern.md)** — Set lower threshold at ≤50% of upper threshold; own every producer or skip the pattern.
 - **[Request/Reply vs Async Notification](final_cards/reqreply-async.md)** — Ask "does the originating transaction have to wait for the result?" — if yes, request/reply; if no, async notification with two separate channels.
-- **[REST vs. Messaging](final_cards/rest-vs-messaging.md)** — REST north-south, messaging east-west; choose sync only when a business rule requires downstream completion before the caller responds.
-- **[Supervisor-Consumer Pattern](final_cards/supervisor-consumer-pattern.md)** — Size MAX_CONSUMERS against thread/memory/connection-pool budgets and enforce the cap in CI — never let load spike past what the process can safely hold.
 - **[The Ambulance Pattern](final_cards/ambulance-pattern.md)** — Route high-priority messages to a dedicated separate queue — never rely on message-priority headers in a shared queue, which starves normal traffic under sustained load.
-- **[The Fallacies of Distributed Computing](final_cards/dist-fallacies.md)** — Measure latency and bandwidth before committing to service decomposition; enforce versioning and observability as CI gates, not conventions.
 - **[Thread Delegate Pattern](final_cards/thread-delegate.md)** — Route same-context messages to the same thread; run all other contexts in parallel — parallelism and ordering are not mutually exclusive when ordering is scoped to a context key, not the entire queue.
-- **[Transacted Messages](final_cards/transacted-messages.md)** — Wrap multi-queue fan-out sends in a broker-level transaction so all messages commit or rollback atomically on the producer side.
-- **[Watch Notification Pattern](final_cards/watch-notification-pattern.md)** — Have consumers self-register a callback address; the source connect-send-disconnects to each registrant on change, eliminating the shared broker as a single point of failure.
-- **[Workflow Event Pattern](final_cards/workflow-event-pattern.md)** — Delegate errored async messages to a dedicated repair processor so the primary consumer stays responsive; escalate only unfixable messages to a human dashboard.
 
-## Decisions & Governance  (12)
+## Domain-Driven Design  (2)
+
+- **[Bounded Contexts & Context Mapping](final_cards/bounded-context-mapping.md)** — When the same word means different things across a seam and changes keep breaking it, split into bounded contexts and put an ACL between them.
+- **[Strategic vs Tactical DDD](final_cards/strategic-vs-tactical-ddd.md)** — Classify subdomains first; invest deep tactical modeling only in the core domain and keep thin layers everywhere else.
+
+## Decisions & Governance  (6)
 
 - **[A Framework for Stressor Analysis](final_cards/a-framework-for-stressor-analysis.md)** — Walk the nine architectural intersections asking "what stressors might emerge here?" — you don't need all stressors, only enough spread across the space so unknown unknowns land near a covered attractor.
 - **[ADRs & Architecture Stories](final_cards/adrs.md)** — One ADR per decision, affirmative voice ("We will…"), never mutate a closed ADR — supersede it with a new one.
 - **[Architecture as Code (ADL)](final_cards/arch-as-code.md)** — Express structural rules and operational contracts as executable tests (ArchUnit/ADL), not diagrams — a failing test is the only boundary an agent cannot forget.
-- **[Architecture Decisions: Overcoming Analysis Paralysis](final_cards/architecture-decisions-overcoming-analysis-paralysis.md)** — Use trade-off analysis against business-derived architecture characteristics, and the last responsible moment, to decide now rather than defer indefinitely.
-- **[Architecture Governance & Constraints](final_cards/governance.md)** — Every ADR that restricts access or placement between components must have a corresponding executable fitness-function test — no test means no governance, regardless of documentation quality.
-- **[Architecture vs Design](final_cards/architecture-vs-design.md)** — Score any ambiguous decision on four axes — structural impact, strategic vs. tactical, effort, and trade-off significance — and assign architectural ownership when the score tips architectural.
-- **[Assessing Architectural Risk](final_cards/risk-assessment.md)** — Score risk as impact × likelihood across architecture characteristics; sum rows and columns to find priorities; enforce high-risk cells with fitness-function gates, not conventions.
-- **[Iterative Architecture](final_cards/iterative-architecture.md)** — Plan architectural capabilities upfront; iterate design and structure incrementally as requirements emerge.
-- **[Managing Architecture Decisions](final_cards/managing-architecture-decisions.md)** — Never edit an accepted ADR to reverse it — create a new superseding ADR and mark the old one superseded, preserving full decision history.
 - **[Risk Storming for Architects](final_cards/risk-storming-for-architects.md)** — Scope each session to one architectural characteristic; assess independently first, then converge; unknown or unproven technology is automatically high risk.
 - **[Sacrificial Architecture](final_cards/sacrificial-architecture.md)** — Design for removal from day one: every seam is a potential sacrifice boundary.
 - **[Trade-off Analysis](final_cards/tradeoff-analysis.md)** — Anchor every structural decision to a concrete business driver, derive the competing architecture characteristics it requires, then explicitly name what you are sacrificing — never compare options in the abstract.
 
-## Enterprise Architecture  (4)
+## The Architect Role & Soft Skills  (2)
 
-- **[Architecture Roadmaps](final_cards/ea-roadmaps.md)** `[BIG]` — Name every iteration, classify every project into the tactical/strategic × localized/enterprise quadrant, and enforce dependency ordering with a Bash gate — the three roadmap models (iteration, portfolio, prioritization) are cogs that must stay in sync.
-- **[EA Frameworks (TOGAF & Zachman)](final_cards/ea-frameworks.md)** `[BIG]` — Use Zachman's Why model everywhere and TOGAF's ADM as the change engine — Zachman documents what exists, TOGAF drives how to transform it.
-- **[Enterprise Architecture Strategies](final_cards/ea-strategies.md)** `[BIG]` — Match EA governance centralization to business-unit autonomy and synchronization need; enforce whichever cross-domain standards are chosen as executable schema contracts and CI gates, not prose conventions.
-- **[What Enterprise Architecture Is (and Why It Fails)](final_cards/ea-intro.md)** `[BIG]` — EA's output is a sequenced roadmap of projects, not a diagram library; if the deliverable isn't actionable, it isn't EA.
-
-## The Architect Role & Soft Skills  (6)
-
-- **[Architectural Intersections (Architectural Nexus)](final_cards/architectural-intersections.md)** — Architecture only works when continuously aligned with all nine surrounding domains — enforce alignment via automated fitness gates, not conventions.
 - **[Eliciting Drivers & Questioning Requirements](final_cards/recast-drivers.md)** — When a requirement is infeasible or over-specified, ask "why" iteratively until a concrete business concern surfaces — that concern, not the original statement, is the real requirement.
-- **[Fallacies of Software Architecture (Part 1)](final_cards/fallacies-of-software-architecture-part-1.md)** — Stop asking "which is perfect?" — ask "which trade-offs can we live with?" and document the reasoning so it's recoverable later.
-- **[Problem-Solving Discipline](final_cards/recast-problem-solving.md)** — Enumerate limiting assumptions, work Polya's four-step checklist, redirect when stuck, and enforce non-automatable invariants as short machine-checked checklists — not conventions.
 - **[The Role of a Software Architect](final_cards/the-role-of-a-software-architect.md)** — Record characteristics in CLAUDE.md, enforce component boundaries as CI fitness gates, and write ADRs — the agent's only memory is what it wrote down.
-- **[What is Software Architecture](final_cards/what-is-software-architecture.md)** — Architecture is four dimensions — structure, characteristics, decisions, components — all four must be captured or the architecture is incomplete.
